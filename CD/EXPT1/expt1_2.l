@@ -3,9 +3,10 @@
 %}
 
 %%
-[a-zA-Z_][a-zA-Z0-9_]*    printf("Identifier: %s\n", yytext);
-[ \t\n]+                  ;
-.                         printf("Not an identifier: %s\n", yytext);
+[0-9][a-zA-Z0-9_]*       printf("Invalid identifier: %s\n", yytext);
+[a-zA-Z_][a-zA-Z0-9_]*   printf("Identifier: %s\n", yytext);
+[ \t\n]+                 ;
+.                        printf("Not an identifier: %s\n", yytext);
 %%
 
 int main()
