@@ -1,0 +1,307 @@
+State 18 conflicts: 1 reduce/reduce
+State 23 conflicts: 3 shift/reduce
+State 24 conflicts: 3 shift/reduce
+State 25 conflicts: 3 shift/reduce
+
+
+Grammar
+
+    0 $accept: s $end
+
+    1 s: IF ob1 COND cb1 ob2 stmt cb2
+
+    2 stmt: s
+    3     | ID EQ exp SC stmt
+    4     | ID EQ exp SC
+    5     | ε
+
+    6 exp: exp '+' exp
+    7    | exp '-' exp
+    8    | exp '*' exp
+    9    | ID
+
+   10 COND: ID OP ID
+
+
+Terminals, with rules where they appear
+
+    $end (0) 0
+    '*' (42) 8
+    '+' (43) 6
+    '-' (45) 7
+    error (256)
+    ID <string_value> (258) 3 4 9 10
+    OP <string_value> (259) 10
+    IF (260) 1
+    ob1 (261) 1
+    cb1 (262) 1
+    ob2 (263) 1
+    cb2 (264) 1
+    EQ (265) 3 4
+    SC (266) 3 4
+
+
+Nonterminals, with rules where they appear
+
+    $accept (15)
+        on left: 0
+    s <string_value> (16)
+        on left: 1
+        on right: 0 2
+    stmt <string_value> (17)
+        on left: 2 3 4 5
+        on right: 1 3
+    exp <string_value> (18)
+        on left: 6 7 8 9
+        on right: 3 4 6 7 8
+    COND <string_value> (19)
+        on left: 10
+        on right: 1
+
+
+State 0
+
+    0 $accept: • s $end
+
+    IF  shift, and go to state 1
+
+    s  go to state 2
+
+
+State 1
+
+    1 s: IF • ob1 COND cb1 ob2 stmt cb2
+
+    ob1  shift, and go to state 3
+
+
+State 2
+
+    0 $accept: s • $end
+
+    $end  shift, and go to state 4
+
+
+State 3
+
+    1 s: IF ob1 • COND cb1 ob2 stmt cb2
+
+    ID  shift, and go to state 5
+
+    COND  go to state 6
+
+
+State 4
+
+    0 $accept: s $end •
+
+    $default  accept
+
+
+State 5
+
+   10 COND: ID • OP ID
+
+    OP  shift, and go to state 7
+
+
+State 6
+
+    1 s: IF ob1 COND • cb1 ob2 stmt cb2
+
+    cb1  shift, and go to state 8
+
+
+State 7
+
+   10 COND: ID OP • ID
+
+    ID  shift, and go to state 9
+
+
+State 8
+
+    1 s: IF ob1 COND cb1 • ob2 stmt cb2
+
+    ob2  shift, and go to state 10
+
+
+State 9
+
+   10 COND: ID OP ID •
+
+    $default  reduce using rule 10 (COND)
+
+
+State 10
+
+    1 s: IF ob1 COND cb1 ob2 • stmt cb2
+
+    ID  shift, and go to state 11
+    IF  shift, and go to state 1
+
+    $default  reduce using rule 5 (stmt)
+
+    s     go to state 12
+    stmt  go to state 13
+
+
+State 11
+
+    3 stmt: ID • EQ exp SC stmt
+    4     | ID • EQ exp SC
+
+    EQ  shift, and go to state 14
+
+
+State 12
+
+    2 stmt: s •
+
+    $default  reduce using rule 2 (stmt)
+
+
+State 13
+
+    1 s: IF ob1 COND cb1 ob2 stmt • cb2
+
+    cb2  shift, and go to state 15
+
+
+State 14
+
+    3 stmt: ID EQ • exp SC stmt
+    4     | ID EQ • exp SC
+
+    ID  shift, and go to state 16
+
+    exp  go to state 17
+
+
+State 15
+
+    1 s: IF ob1 COND cb1 ob2 stmt cb2 •
+
+    $default  reduce using rule 1 (s)
+
+
+State 16
+
+    9 exp: ID •
+
+    $default  reduce using rule 9 (exp)
+
+
+State 17
+
+    3 stmt: ID EQ exp • SC stmt
+    4     | ID EQ exp • SC
+    6 exp: exp • '+' exp
+    7    | exp • '-' exp
+    8    | exp • '*' exp
+
+    SC   shift, and go to state 18
+    '+'  shift, and go to state 19
+    '-'  shift, and go to state 20
+    '*'  shift, and go to state 21
+
+
+State 18
+
+    3 stmt: ID EQ exp SC • stmt
+    4     | ID EQ exp SC •
+
+    ID  shift, and go to state 11
+    IF  shift, and go to state 1
+
+    cb2       reduce using rule 4 (stmt)
+    cb2       [reduce using rule 5 (stmt)]
+    $default  reduce using rule 4 (stmt)
+
+    s     go to state 12
+    stmt  go to state 22
+
+
+State 19
+
+    6 exp: exp '+' • exp
+
+    ID  shift, and go to state 16
+
+    exp  go to state 23
+
+
+State 20
+
+    7 exp: exp '-' • exp
+
+    ID  shift, and go to state 16
+
+    exp  go to state 24
+
+
+State 21
+
+    8 exp: exp '*' • exp
+
+    ID  shift, and go to state 16
+
+    exp  go to state 25
+
+
+State 22
+
+    3 stmt: ID EQ exp SC stmt •
+
+    $default  reduce using rule 3 (stmt)
+
+
+State 23
+
+    6 exp: exp • '+' exp
+    6    | exp '+' exp •
+    7    | exp • '-' exp
+    8    | exp • '*' exp
+
+    '+'  shift, and go to state 19
+    '-'  shift, and go to state 20
+    '*'  shift, and go to state 21
+
+    '+'       [reduce using rule 6 (exp)]
+    '-'       [reduce using rule 6 (exp)]
+    '*'       [reduce using rule 6 (exp)]
+    $default  reduce using rule 6 (exp)
+
+
+State 24
+
+    6 exp: exp • '+' exp
+    7    | exp • '-' exp
+    7    | exp '-' exp •
+    8    | exp • '*' exp
+
+    '+'  shift, and go to state 19
+    '-'  shift, and go to state 20
+    '*'  shift, and go to state 21
+
+    '+'       [reduce using rule 7 (exp)]
+    '-'       [reduce using rule 7 (exp)]
+    '*'       [reduce using rule 7 (exp)]
+    $default  reduce using rule 7 (exp)
+
+
+State 25
+
+    6 exp: exp • '+' exp
+    7    | exp • '-' exp
+    8    | exp • '*' exp
+    8    | exp '*' exp •
+
+    '+'  shift, and go to state 19
+    '-'  shift, and go to state 20
+    '*'  shift, and go to state 21
+
+    '+'       [reduce using rule 8 (exp)]
+    '-'       [reduce using rule 8 (exp)]
+    '*'       [reduce using rule 8 (exp)]
+    $default  reduce using rule 8 (exp)

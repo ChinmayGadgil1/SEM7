@@ -1,46 +1,34 @@
 %{
-#include<stdlib.h>
-#include<stdio.h>
+#include <stdio.h>
+#include <stdlib.h>
+
 int yylex(void);
-void yyerror(char*);
+void yyerror(char* s);
 %}
 
-
 %token ID
-%token FLOAT INT 
+%token FLOAT INT
+
+%%
+S : D V '\n'        { printf("Valid statement\n"); exit(0); }
+  ;
+
+D : INT
+  | FLOAT
+  ;
+
+V : ID ';'
+  | ID ',' V
+  ;
 
 %%
 
-S : D V         { printf("Valid statement\n");       }
-  ;
-
-D : INT 	{		} 
-    | FLOAT     {		}
-    ;
-
-V : ID ';'  	{                }
-  | ID ',' V 	{		}
-  ;
-
-%%
-
-void yyerror(char* s)
-{
-	fprintf(stderr,"%s",s);
+void yyerror(char* s) {
+    fprintf(stderr, "%s\n", s);
 }
 
-int main()
-{
-    while(1)
-    {
-        printf("\nEnter declaration: ");
-        yyrestart(stdin);
-
-        if(yyparse() == 0)
-            continue;
-        else
-            continue;
-    }
-
+int main() {
+    printf("Enter declaration statement (e.g. int a, b;):\n");
+    yyparse();
     return 0;
 }
